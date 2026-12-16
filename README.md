@@ -38,8 +38,8 @@ One small floating window, five buttons, no account, no setup. Use it as a mouse
 Requires Xcode command-line tools (Swift 5.9+), macOS 13 or later.
 
 ```bash
-git clone https://github.com/ycai06/macrotap.git
-cd macrotap
+git clone https://github.com/ycai06/tinytask-mac-alternative.git
+cd tinytask-mac-alternative
 ./build.sh --install   # builds build/MacroTap.app and copies it to /Applications
 ```
 
