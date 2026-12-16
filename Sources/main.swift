@@ -310,6 +310,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         refreshUI()
         NSApp.activate(ignoringOtherApps: true)
         if CommandLine.arguments.contains("--uitest") { UITest.run(self) }
+        if let i = CommandLine.arguments.firstIndex(of: "--screenshot"), i + 1 < CommandLine.arguments.count {
+            renderScreenshot(to: URL(fileURLWithPath: CommandLine.arguments[i + 1]))
+        }
         if CommandLine.arguments.contains("--ask-permissions") && !lastTrusted {
             Log.write("requesting permissions (launch option)")
             requestPermissions()
@@ -317,6 +320,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     var lastTrusted = false
+
+    /// Renders the main window (with a sample macro loaded) to a PNG, for the README. Then quits.
+    func renderScreenshot(to url: URL) {
+        events = (0..<1532).map { MacroEvent(t: Double($0) * 12.4 / 1531, k: 5, d: Data()) }
+        lastTrusted = true
+        refreshUI()
+        statusLabel.stringValue = "12.4s · 1532 events · speed 1× · repeat ∞"
+        panel.title = "Fill form"
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            guard let frame = self.panel.contentView?.superview,
+                  let rep = frame.bitmapImageRepForCachingDisplay(in: frame.bounds) else { exit(1) }
+            frame.cacheDisplay(in: frame.bounds, to: rep)
+            do {
+                try rep.representation(using: .png, properties: [:])!.write(to: url)
+                print("wrote \(url.path) \(rep.pixelsWide)x\(rep.pixelsHigh)")
+                exit(0)
+            } catch { print(error); exit(1) }
+        }
+    }
 
     /// Ask macOS for the permissions (adds MacroTap to the lists in System Settings) and explain what to do.
     func requestPermissions() {

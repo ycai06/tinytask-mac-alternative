@@ -1,8 +1,14 @@
-# MacroTap
+# MacroTap — a TinyTask alternative for Mac
 
-A tiny mouse & keyboard macro recorder for macOS. Press record, do something, press stop — then replay it at any speed, as many times as you like.
+**Looking for TinyTask on macOS?** TinyTask is Windows-only. MacroTap is a free, open-source macro recorder for Mac that works the same simple way: press **Record**, do something, press **Stop**, then hit **Play** to replay your mouse clicks and keystrokes — at any speed, as many times as you like.
 
-Inspired by the simplicity of TinyTask on Windows: one small window, five buttons, no setup.
+![MacroTap window](docs/screenshot.png)
+
+One small floating window, five buttons, no account, no setup. Use it as a mouse recorder, keyboard recorder, or auto clicker to automate repetitive tasks on your Mac.
+
+**[⬇ Download MacroTap for Mac](../../releases/latest)** — free, ~350 KB, Apple silicon + Intel, macOS 13+
+
+> MacroTap is an independent project. It is not affiliated with or endorsed by TinyTask or its developers.
 
 ## Features
 
@@ -65,6 +71,26 @@ cat /tmp/macrotap-uitest.txt
 - Recording uses a listen-only `CGEventTap`; each event is stored with its timestamp.
 - Playback rebuilds every event fresh (`CGEvent` mouse/keyboard/scroll constructors) and posts it to the HID event stream on a background thread, so timestamps and window targeting are always current.
 - Hotkeys use Carbon `RegisterEventHotKey`, which needs no permission. Hotkey keystrokes, and clicks on MacroTap's own window, are never recorded.
+
+## FAQ
+
+**Is there a TinyTask for Mac?**
+TinyTask itself only runs on Windows. MacroTap is a Mac app built around the same idea — a tiny record/play macro tool — and adds speed control, repeat counts, and global hotkeys.
+
+**Can I use it as an auto clicker on Mac?**
+Yes. Record the clicks you want, set **Options → Repeat → Continuous**, and press Play. Press `⌃⌥⌘P` to stop.
+
+**Does it record keyboard input too?**
+Yes — keystrokes, modifier keys (⇧ ⌃ ⌥ ⌘), mouse moves, clicks, double-clicks, right-clicks, drags and scrolling.
+
+**Can I speed up or slow down a macro?**
+Yes, from 0.25× to 100× in **Options → Playback Speed**.
+
+**Why does macOS ask for Accessibility and Input Monitoring?**
+Any Mac app that records or replays input needs these. MacroTap uses them only locally and makes no network connections.
+
+**Does it open TinyTask `.rec` files?**
+Not yet — macros are saved as `.tmacro` files.
 
 ## Privacy
 
